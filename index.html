@@ -200,6 +200,22 @@
     </div>
 
     <div class="card">
+      <h3>Patient Support Program Analytics <span class="tag">SQL · Healthcare program analytics</span></h3>
+      <div class="meta">Synthetic dataset (1,230 patients · 3 specialty programs · 18 months) — labelled as such</div>
+      <p>A program-analytics model for patient support programs, unifying enrollment, pharmacy dispensing, copay, touchpoint, and adverse-event data into a star schema with governed metric definitions: enrollment-funnel conversion, time-to-therapy, fixed-window PDC adherence, 60-day-gap persistency, AE 24-hour reporting compliance, and copay spend per retained patient-month. A transparent rule-based drop-off risk score (early signals only) is validated against observed discontinuation, and a six-check data-quality gate guards every metric.</p>
+      <table>
+        <tr><th>Metric</th><th>Result on synthetic data</th></tr>
+        <tr><td>Therapy start rate · median time-to-therapy</td><td>78–80% · 10 days</td></tr>
+        <tr><td>Copay effect on start rate</td><td>85.7% approved vs 56.4% denied</td></tr>
+        <tr><td>Adherence (PDC ≥ 0.80)</td><td>≈67% at 180 days · 47–55% at 365 days</td></tr>
+        <tr><td>Persistency (cohort-corrected)</td><td>81–86% at 6 months · ~70% at 12 months</td></tr>
+        <tr><td>Drop-off risk bands vs discontinuation</td><td>High 35.3% · Medium 23.4% · Low 19.9%</td></tr>
+        <tr><td>Data-quality gate</td><td>6/6 checks pass</td></tr>
+      </table>
+      <p style="margin-top:12px;"><a href="https://github.com/Viena20/canadian-mortgage-rates-pipeline/tree/main/psp-analytics">View the code and metric definitions on GitHub →</a></p>
+    </div>
+
+    <div class="card">
       <h3>SaaS Customer Analytics Model <span class="tag">Snowflake · SaaS metrics</span></h3>
       <div class="meta">Synthetic dataset (500 customers · 3 plans · 24 months) — labelled as such</div>
       <p>A customer-analytics model for a fictional B2B SaaS serving small home-service businesses: RAW → MARTS → METRICS layers with a customer-by-month fact table, computing MRR movement (new / expansion / contraction / churned), logo and revenue churn, net revenue retention, cohort retention, and LTV:CAC. The model validates itself with the MRR reconciliation identity (ending = starting + new + expansion − contraction − churned, every month) and cohort-retention monotonicity checks.</p>
