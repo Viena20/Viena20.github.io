@@ -183,12 +183,12 @@
 <section id="projects">
   <div class="wrap">
     <h2>Portfolio projects</h2>
-    <p class="section-sub">Self-built projects demonstrating modern analytics engineering. Code is public and reproducible.</p>
+    <p class="section-sub">Projects I built to teach myself things properly. Code is public, most of it runs in a couple of minutes, and the READMEs say what broke along the way.</p>
 
     <div class="card">
       <h3>Canadian Mortgage Rates Pipeline <span class="tag">dbt · Snowflake · Databricks · Airflow</span></h3>
       <div class="meta">Bank of Canada Valet API → Python ingestion → dbt star-schema marts</div>
-      <p>A complete analytics-engineering pipeline on Canadian mortgage-rate data: Python ingestion into Bronze/Silver layers, dbt staging models, and star-schema marts (fact grain: one row per observation date × rate series). Spreads are computed only against same-day reference rates — no silent forward-filling. The same dbt project runs on DuckDB and Snowflake; the gold layer is also ported to Databricks, and Airflow orchestrates the full flow.</p>
+      <p>Real Bank of Canada rate data, one pipeline I can run anywhere: Python ingestion, dbt star-schema marts, same project on DuckDB and Snowflake, gold layer also in Databricks, Airflow on top. My favourite decision in here is also the most annoying one: spreads only exist when both rates exist on the same day. No forward-filling. A NULL spread is honest, a filled one is a number I invented and forgot about.</p>
       <table>
         <tr><th>Check</th><th>Result</th></tr>
         <tr><td>dbt build (6 models, 28 tests, 1 SCD Type 2 snapshot)</td><td>PASS 35/35 on DuckDB and Snowflake</td></tr>
@@ -202,7 +202,7 @@
     <div class="card">
       <h3>Patient Support Program Analytics <span class="tag">SQL · Healthcare program analytics</span></h3>
       <div class="meta">Synthetic dataset (1,230 patients · 3 specialty programs · 18 months) — labelled as such</div>
-      <p>A program-analytics model for patient support programs, unifying enrollment, pharmacy dispensing, copay, touchpoint, and adverse-event data into a star schema with governed metric definitions: enrollment-funnel conversion, time-to-therapy, fixed-window PDC adherence, 60-day-gap persistency, AE 24-hour reporting compliance, and copay spend per retained patient-month. A transparent rule-based drop-off risk score (early signals only) is validated against observed discontinuation, and a six-check data-quality gate guards every metric.</p>
+      <p>I built this to learn how patient support programs get measured. The patients are synthetic, the definitions are not: enrollment funnel, time-to-therapy, PDC adherence with a denominator that refuses to shrink when someone quits, 60-day-gap persistency, AE 24-hour reporting. My first persistency number was wrong in an instructive way (it measured 'enrolled recently', not 'quit'), I fixed the cohort math and left the story in the README.</p>
       <table>
         <tr><th>Metric</th><th>Result on synthetic data</th></tr>
         <tr><td>Therapy start rate · median time-to-therapy</td><td>78–80% · 10 days</td></tr>
@@ -218,7 +218,7 @@
     <div class="card">
       <h3>SaaS Customer Analytics Model <span class="tag">Snowflake · SaaS metrics</span></h3>
       <div class="meta">Synthetic dataset (500 customers · 3 plans · 24 months) — labelled as such</div>
-      <p>A customer-analytics model for a fictional B2B SaaS serving small home-service businesses: RAW → MARTS → METRICS layers with a customer-by-month fact table, computing MRR movement (new / expansion / contraction / churned), logo and revenue churn, net revenue retention, cohort retention, and LTV:CAC. The model validates itself with the MRR reconciliation identity (ending = starting + new + expansion − contraction − churned, every month) and cohort-retention monotonicity checks.</p>
+      <p>A SaaS customer model for a fictional company selling to plumbers and landscapers. MRR movement, logo and revenue churn, NRR, cohort retention, LTV:CAC. My first NRR formula was wrong (ending over starting, which smuggles new customers in), the corrected version excludes new logos and the MRR identity reconciles every month. LTV is realised, not predicted, so it's a floor. I'd rather show a floor than a fantasy.</p>
       <p style="margin-top:12px;"><a href="https://github.com/Viena20/canadian-mortgage-rates-pipeline/blob/main/snowflake/saas_customer_analytics.sql">View the SQL and design guide →</a></p>
     </div>
   </div>
