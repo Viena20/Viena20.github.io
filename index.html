@@ -205,11 +205,11 @@
       <p>I built this to learn how patient support programs get measured. The patients are synthetic, the definitions are not: enrollment funnel, time-to-therapy, PDC adherence with a denominator that refuses to shrink when someone quits, 60-day-gap persistency, AE 24-hour reporting. My first persistency number was wrong in an instructive way (it measured 'enrolled recently', not 'quit'), I fixed the cohort math and left the story in the README.</p>
       <table>
         <tr><th>Metric</th><th>Result on synthetic data</th></tr>
-        <tr><td>Therapy start rate · median time-to-therapy</td><td>78–80% · 10 days</td></tr>
+        <tr><td>Therapy start rate · median time-to-therapy</td><td>76–80% · 10 days</td></tr>
         <tr><td>Copay effect on start rate</td><td>85.7% approved vs 56.4% denied</td></tr>
         <tr><td>Adherence (PDC ≥ 0.80)</td><td>≈67% at 180 days · 47–55% at 365 days</td></tr>
         <tr><td>Persistency (cohort-corrected)</td><td>81–86% at 6 months · ~70% at 12 months</td></tr>
-        <tr><td>Drop-off risk bands vs discontinuation</td><td>High 35.3% · Medium 23.4% · Low 19.9%</td></tr>
+        <tr><td>Drop-off risk bands vs discontinuation</td><td>High 37.8% · Medium 22.3% · Low 20.0%</td></tr>
         <tr><td>Data-quality gate</td><td>6/6 checks pass</td></tr>
       </table>
       <p style="margin-top:12px;"><a href="https://github.com/Viena20/canadian-mortgage-rates-pipeline/tree/main/psp-analytics">View the code and metric definitions on GitHub →</a></p>
@@ -217,9 +217,9 @@
 
     <div class="card">
       <h3>SaaS Customer Analytics Model <span class="tag">Snowflake · SaaS metrics</span></h3>
-      <div class="meta">Synthetic dataset (500 customers · 3 plans · 24 months) — labelled as such</div>
-      <p>A SaaS customer model for a fictional company selling to plumbers and landscapers. MRR movement, logo and revenue churn, NRR, cohort retention, LTV:CAC. My first NRR formula was wrong (ending over starting, which smuggles new customers in), the corrected version excludes new logos and the MRR identity reconciles every month. LTV is realised, not predicted, so it's a floor. I'd rather show a floor than a fantasy.</p>
-      <p style="margin-top:12px;"><a href="https://github.com/Viena20/canadian-mortgage-rates-pipeline/blob/main/snowflake/saas_customer_analytics.sql">View the SQL and design guide →</a></p>
+      <div class="meta">Synthetic dataset (600 customers · 3 plans · 24 months) — labelled as such</div>
+      <p>A SaaS customer model for a fictional company selling to plumbers and landscapers. MRR movement, logo and revenue churn, NRR, cohort retention, LTV:CAC. My first NRR formula was wrong (ending over starting, which smuggles new customers in), the corrected version excludes new logos and the MRR identity reconciles in my local Python replica; running it on Snowflake is the remaining verification step. LTV is realised, not predicted, so it's a floor. I'd rather show a floor than a fantasy.</p>
+      <p style="margin-top:12px;"><a href="https://github.com/Viena20/canadian-mortgage-rates-pipeline/blob/main/snowflake/saas_customer_analytics_v2_jobber.sql">View the SQL and design guide →</a></p>
     </div>
   </div>
 </section>

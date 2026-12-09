@@ -4,7 +4,7 @@
 # never printed, logged, or written to a file.
 set -u
 CLIENT_ID="178c6fc778ccc68e1d6a"
-SCOPE="repo read:org gist"
+SCOPE="repo workflow read:org gist"
 
 RESP=$(curl -s -X POST https://github.com/login/device/code \
   -H "Accept: application/json" \
